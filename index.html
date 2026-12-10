@@ -294,7 +294,7 @@ body{max-width:640px;margin:0 auto}
       <h3>Data source</h3>
       <label class="radio">
         <input type="radio" name="source" value="demo" checked />
-        <span><strong>Demo data</strong><br /><small>90 sample posts across 9 niches. Metrics are simulated.</small></span>
+        <span><strong>Demo data</strong><br /><small>50 sample crypto and meme posts. Metrics are simulated.</small></span>
       </label>
       <label class="radio disabled">
         <input type="radio" name="source" value="live" disabled />
@@ -330,30 +330,11 @@ body{max-width:640px;margin:0 auto}
 // so the numbers look realistic and stay the same between sessions.
 (function () {
   const NICHES = {
-    ai: "AI",
     crypto: "Crypto",
     memes: "Memes",
-    startups: "Startups",
-    marketing: "Marketing",
-    design: "Design",
-    productivity: "Productivity",
-    fitness: "Fitness",
-    africatech: "Africa Tech",
   };
 
   const ROWS = [
-    // ---------- AI ----------
-    ["ai", "Mira Okafor", "miraships", 2140, "thread", 9, 18400, "I replaced 6 SaaS tools with one AI agent and a spreadsheet.\n\nTotal monthly cost went from $412 to $19.\n\nHere's the exact setup (steal it):"],
-    ["ai", "Devon Hale", "devonbuilds", 48200, "text", 30, 3100, "Unpopular opinion: prompt engineering isn't dead. It just got renamed to 'writing clearly.'"],
-    ["ai", "Lena Ruiz", "lenaresearch", 191000, "image", 5, 22600, "We benchmarked 9 coding agents on 200 real GitHub issues.\n\nThe winner wasn't the one you think. Full chart below."],
-    ["ai", "Theo Park", "theoparkdev", 860, "video", 14, 9700, "Built a voice agent that books my barber, dentist and gym class. Took one weekend. Demo:"],
-    ["ai", "Sana Mir", "sanamir_ai", 12400, "text", 52, 1450, "The best AI product teams I know spend 70% of their time on evals and 30% on prompts. Most teams do the opposite."],
-    ["ai", "Kofi Mensah", "kofi_codes", 3900, "thread", 70, 6200, "10 AI tools I actually pay for in 2026 (and the 5 I cancelled):"],
-    ["ai", "Iris Chen", "irischen", 77300, "text", 3, 4100, "Your AI startup's moat is not the model. It's the workflow your users can't imagine leaving."],
-    ["ai", "Rafael Duarte", "rafael_ml", 1200, "image", 120, 880, "Made a cheat sheet for choosing an embedding model. Bookmark this before your next RAG build."],
-    ["ai", "Noor Haddad", "noorhaddad", 25500, "text", 200, 2600, "Stop asking 'will AI take my job?' Start asking 'which 3 tasks in my job will AI do first?' Then get great at the rest."],
-    ["ai", "Ben Asante", "benasante", 540, "text", 22, 3300, "my mum just asked me to set up an AI to reply to her church group chat. we are so far past the hype cycle"],
-
     // ---------- Crypto ----------
     ["crypto", "Yara Bello", "yarabello", 6300, "thread", 11, 12900, "I tracked every airdrop I farmed for 12 months.\n\nSpent: $1,140 in fees\nEarned: $23,800\n\nThe 4 rules that made the difference 🧵"],
     ["crypto", "Max Ortega", "maxonchain", 142000, "text", 6, 8800, "Stablecoins quietly became the most useful product in crypto and nobody threw a party."],
@@ -362,9 +343,24 @@ body{max-width:640px;margin:0 auto}
     ["crypto", "Omar Farouk", "omarbuidl", 720, "video", 18, 4600, "Sent $50 to my cousin in Accra in 4 seconds for less than a cent. Showed my dad. He went quiet for a minute."],
     ["crypto", "Jules Martin", "julesm", 9100, "thread", 160, 1900, "How to spot a rug pull before it happens. 7 red flags I wish I knew in 2021:"],
     ["crypto", "Tolu Adeyemi", "tolu_web3", 15600, "text", 26, 1300, "Bear market builders vs bull market tourists. You can tell which one you are by what you shipped last quarter."],
-    ["crypto", "Grace Kim", "gracekim_xyz", 2600, "image", 7, 3800, "Made a map of every major chain and what it's actually good at. No shilling, just vibes and use cases."],
+    ["crypto", "Grace Kim", "gracekim_xyz", 2600, "image", 7, 3800, "Made a map of every major chain and what it's actually good at. No shilling, just use cases."],
     ["crypto", "Leo Brandt", "leobrandt", 58000, "text", 300, 3600, "Crypto UX in one sentence: 'Are you sure you want to sign this message you can't read?'"],
     ["crypto", "Femi Ojo", "femi_ojo", 410, "text", 34, 1700, "explained wallets to my grandma using a padlock and a notebook. she now has better seed phrase hygiene than me"],
+    ["crypto", "Nadia Cruz", "nadiaonchain", 4200, "thread", 5, 14700, "I went from $0 to a full-time income writing threads about DeFi.\n\nNo trading. No calls. No paid groups.\n\nHere's exactly how:"],
+    ["crypto", "Ikenna Obi", "ikenna_sol", 880, "image", 9, 7900, "Mapped every Solana wallet that bought the top 10 memecoins in their first hour. The same 40 wallets show up every time."],
+    ["crypto", "Rhea Patel", "rheapatel", 97000, "text", 3, 6200, "Unpopular opinion: most people don't need a hardware wallet. They need to stop clicking links in DMs."],
+    ["crypto", "Kunle Ade", "kunleade", 1500, "video", 14, 5800, "Paid for suya in Lagos with USDT. The vendor had a QR code taped to his grill. We are so early and so late at the same time."],
+    ["crypto", "Mia Sørensen", "miasorensen", 21500, "thread", 48, 2400, "10 on-chain metrics I check every morning before I touch a chart:"],
+    ["crypto", "Deji Bankole", "dejibankole", 3300, "text", 20, 3900, "Every cycle has the same 3 stages:\n\n1. 'Crypto is dead'\n2. 'Crypto is boring'\n3. 'How do I buy crypto?' from your uncle"],
+    ["crypto", "Elena Ross", "elenaross", 7600, "image", 30, 2800, "Fees to send $100 across borders, compared. The stablecoin row isn't even close."],
+    ["crypto", "Ahmed Sule", "ahmedsule", 560, "text", 12, 2700, "lost my seed phrase in 2019. found it yesterday inside a textbook i was about to sell. the textbook is now my retirement plan"],
+    ["crypto", "Hannah Weiss", "hannahweiss", 168000, "text", 70, 4100, "Narratives move prices. Products move users. Only one of those lasts."],
+    ["crypto", "Tayo Ilori", "tayoilori", 2200, "thread", 60, 3100, "I asked 50 Nigerian freelancers how they get paid in crypto. Here's what they use, and what they'd never touch again:"],
+    ["crypto", "Sami Haddad", "samihaddad", 11800, "video", 110, 1600, "60-second explainer: what actually happens when you 'bridge' tokens."],
+    ["crypto", "Rosa Mendes", "rosamendes", 1300, "image", 24, 3300, "Built a dashboard that tracks memecoin launches vs rugs in real time. Last week: 4,210 launches, 3,980 dead within 24h."],
+    ["crypto", "Victor Lane", "victorlane", 44700, "text", 8, 2900, "The best crypto trade of the decade was learning how to not get scammed."],
+    ["crypto", "Bukola Ayo", "bukolaayo", 690, "text", 16, 2000, "my landlord asked for rent in naira. i paid in naira. i am not ready for that conversation yet"],
+    ["crypto", "Ola Martins", "olamartins", 5100, "thread", 200, 1200, "Beginner's guide to self-custody in 8 steps. Bookmark this for the next person who asks you:"],
 
     // ---------- Memes ----------
     ["memes", "Tobi Lagbaja", "tobi_lagbaja", 1200, "image", 6, 38200, "me explaining to my landlord that rent is a social construct"],
@@ -377,78 +373,21 @@ body{max-width:640px;margin:0 auto}
     ["memes", "Sade Says", "sadesays", 410, "text", 8, 8900, "me at 9am: today i will be productive\nme at 9:04am: watching a 40 minute video about how pyramids were built"],
     ["memes", "Bayo Banter", "bayobanter", 54800, "video", 60, 7200, "Me pretending to understand what my developer friend just said:"],
     ["memes", "Nene Jokes", "nenejokes", 1750, "image", 26, 6400, "AI startups in 2026 be like: 'we're a ChatGPT wrapper but with vibes'"],
-
-    // ---------- Startups ----------
-    ["startups", "Priya Nair", "priyafounds", 4700, "thread", 13, 21300, "We hit $1M ARR with zero employees.\n\nNo VC. No ads. No co-founder.\n\nEverything I'd do the same way, and the 3 things I'd never do again:"],
-    ["startups", "Sam Whitaker", "samwhit", 88400, "text", 4, 6900, "The most underrated startup skill is writing a cold email that gets a reply."],
-    ["startups", "Ngozi Eze", "ngozieze", 1300, "text", 20, 7800, "Got rejected by 41 investors. Closed our round with #42 in a 20 minute call. Keep going."],
-    ["startups", "Hugo Laurent", "hugolaurent", 23100, "image", 48, 2900, "Our churn dropped from 9% to 2.8% after one onboarding change. Before/after screens:"],
-    ["startups", "Ade Balogun", "adebalogun", 960, "thread", 66, 5100, "I talked to 100 customers before writing a line of code. Here are the 12 questions that actually got honest answers:"],
-    ["startups", "Ella Novak", "ellanovak", 141000, "text", 90, 5600, "Build in public is great until you realise your competitors read your threads too."],
-    ["startups", "Ravi Shah", "ravishah_", 6800, "text", 150, 980, "Solo founders: your biggest competitor is your own context switching."],
-    ["startups", "Zainab Musa", "zainabmusa", 3100, "video", 8, 4200, "Day 1 vs day 365 of building my startup. Same desk, very different founder."],
-    ["startups", "Cole Bennett", "colebennett", 41000, "text", 230, 3000, "Price higher. The customers who complain about price were never going to stay."],
-    ["startups", "Ife Akin", "ifeakin", 580, "text", 28, 2400, "landed our first enterprise client because I replied to their support ticket on a sunday. no sales team. just showing up."],
-
-    // ---------- Marketing ----------
-    ["marketing", "Jade Thompson", "jadewrites", 7400, "thread", 10, 15800, "I studied 1,000 viral tweets for 30 days.\n\nThey all follow one of 5 hook formats.\n\nHere they are, with examples:"],
-    ["marketing", "Marcus Lee", "marcusgrowth", 64000, "text", 5, 4900, "Your landing page doesn't need more features listed. It needs one sentence that makes the right person say 'that's me.'"],
-    ["marketing", "Bisi Coker", "bisicoker", 1700, "image", 36, 6100, "Swipe file: 21 subject lines that got 60%+ open rates for us. Screenshot and steal."],
-    ["marketing", "Owen Price", "owenprice", 12900, "text", 75, 1200, "The algorithm doesn't hate you. Your first line is just boring."],
-    ["marketing", "Talia Gold", "taliagold", 990, "video", 16, 5200, "We made a $0 product video with a phone and a lamp. It outperformed our $8k agency video by 4x. Here it is:"],
-    ["marketing", "Emeka Obi", "emekaobi", 29400, "thread", 140, 2700, "How I'd grow a brand-new account from 0 to 10k followers in 90 days (no paid ads):"],
-    ["marketing", "Clara Vogel", "claravogel", 205000, "text", 2, 7300, "Content that converts answers one question: 'Why should I care right now?'"],
-    ["marketing", "Dayo Fashola", "dayofash", 2300, "text", 44, 2100, "Posted the same idea as a thread, a carousel and a video. Thread got 40x the reach. Format matters more than you think."],
-    ["marketing", "Nina Petrova", "ninapetrova", 18700, "image", 260, 1500, "The content calendar template I use for 4 clients. Free, no email required."],
-    ["marketing", "Kwame Boateng", "kwameb", 650, "text", 21, 1900, "stopped posting 'tips' and started posting what actually happened in my business this week. engagement tripled."],
-
-    // ---------- Design ----------
-    ["design", "Lucia Romano", "luciadesigns", 3600, "image", 12, 11200, "Redesigned a bank app onboarding in 48 hours. 11 screens → 4 screens. Before/after:"],
-    ["design", "Felix Wagner", "felixux", 52000, "text", 7, 3800, "Good design is mostly deleting things you were proud of."],
-    ["design", "Amara Udo", "amaraudo", 1100, "video", 19, 6900, "Made this micro-interaction for a 'pay' button. Small thing, but people keep asking how."],
-    ["design", "Henrik Dahl", "henrikdahl", 21300, "thread", 85, 2300, "12 UI patterns that quietly increase conversions (with real examples):"],
-    ["design", "Sophie Martin", "sophiemartin", 7800, "image", 58, 1700, "Spacing scale I use on every project. 4, 8, 12, 16, 24, 32, 48, 64. That's it. That's the post."],
-    ["design", "Joel Mbeki", "joelmbeki", 480, "image", 25, 3100, "Designed a poster series for Lagos neighbourhoods. Yaba is my favourite."],
-    ["design", "Rin Tanaka", "rintanaka", 96500, "text", 175, 4400, "Designers: learn to write. Your mockups are only as good as the words in them."],
-    ["design", "Paula Silva", "paulasilva", 2900, "thread", 33, 2800, "How I built a full design system in Figma in one week (and kept it maintainable):"],
-    ["design", "Arjun Rao", "arjunrao", 13800, "text", 110, 900, "Dark mode isn't a feature. It's an accessibility setting people expect."],
-    ["design", "Moyo Alabi", "moyoalabi", 830, "image", 15, 2600, "Turned a client's 2-page brief into a moodboard in 20 minutes. Process in the replies."],
-
-    // ---------- Productivity ----------
-    ["productivity", "Hana Ito", "hanaito", 5200, "thread", 8, 13600, "I tried every productivity system for 3 years.\n\nGTD, PARA, time blocking, Pomodoro, bullet journal.\n\nHere's the only one that stuck:"],
-    ["productivity", "Will Carter", "willcarter", 113000, "text", 4, 5900, "You don't need more discipline. You need fewer things on your list."],
-    ["productivity", "Esther Danjuma", "estherd", 1500, "image", 27, 4700, "My entire weekly planning system fits on one index card. Here's what's on it:"],
-    ["productivity", "Lars Holm", "larsholm", 16500, "text", 63, 1300, "Deep work tip: put your phone in another room. Not on silent. Another room."],
-    ["productivity", "Bola Akande", "bolaakande", 690, "text", 31, 2200, "started saying 'let me check my calendar' instead of 'yes' and got 11 hours of my week back"],
-    ["productivity", "Mei Wong", "meiwong", 38000, "thread", 190, 2500, "The 5 habits that took me from burnt out to doing my best work (none involve waking up at 5am):"],
-    ["productivity", "Andre Costa", "andrecosta", 4100, "video", 45, 1800, "My Sunday reset routine in 60 seconds."],
-    ["productivity", "Fatima Sule", "fatimasule", 9700, "text", 240, 870, "If a task takes less than 2 minutes, do it. If it takes more than 2 hours, break it up."],
-    ["productivity", "Paul Reyes", "paulreyes", 1050, "image", 17, 1900, "The 'done list' is more motivating than a to-do list. Here's mine from this week."],
-    ["productivity", "Kemi Lawal", "kemilawal", 22600, "text", 6, 1600, "Your calendar is a list of your priorities whether you like it or not."],
-
-    // ---------- Fitness ----------
-    ["fitness", "Tunde Bakare", "tundelifts", 2800, "video", 10, 14100, "Lost 22kg in 9 months eating jollof rice 4 times a week. Here's the full breakdown:"],
-    ["fitness", "Rachel Moss", "rachelmoss", 71000, "text", 6, 3700, "The best workout program is the one you'll still be doing in 6 months."],
-    ["fitness", "Diego Cruz", "diegocruz", 1400, "image", 29, 4900, "Same weight, 8 months apart. Lifting changed my body more than the scale ever showed."],
-    ["fitness", "Amina Yusuf", "aminayusuf", 11200, "thread", 72, 2100, "Beginner gym plan: 3 days a week, 45 minutes, no confusion. Save this:"],
-    ["fitness", "Jake Morrison", "jakemorrison", 156000, "text", 130, 6100, "Walking 10k steps a day is the most underrated fat loss tool on the planet."],
-    ["fitness", "Chiamaka Ude", "chiamakaude", 760, "video", 23, 2700, "Started running at 34 with zero fitness. Just finished my first half marathon. Cried at the finish line."],
-    ["fitness", "Nate Silva", "natesilva", 8900, "text", 50, 980, "Protein first. Everything else is details."],
-    ["fitness", "Lola Adams", "lolaadams", 3300, "image", 210, 1100, "High-protein Nigerian meal prep for the week, under ₦15,000. Full list:"],
-    ["fitness", "Victor Eze", "victoreze", 24100, "text", 15, 1500, "You don't need motivation. You need a time and a place."],
-    ["fitness", "Sara Lind", "saralind", 620, "text", 38, 1400, "gym crush finally spoke to me. he asked if i was done with the squat rack. we are basically engaged"],
-
-    // ---------- Africa Tech ----------
-    ["africatech", "Ope Adeleke", "opeadeleke", 3400, "thread", 9, 16700, "Nigerian startups raised less this year but more of them became profitable.\n\nI went through the numbers. Here's what changed 🧵"],
-    ["africatech", "Kelechi Nnamdi", "kelechin", 58300, "text", 5, 5300, "The next 10 big African tech companies won't look like Silicon Valley startups. They'll look like very good businesses."],
-    ["africatech", "Wanjiru Kamau", "wanjirukamau", 2100, "image", 21, 6400, "Mapped every fintech licence issued across 12 African countries. Took 3 weeks. Sharing it free:"],
-    ["africatech", "Segun Ade", "segunade", 940, "video", 13, 4300, "Built a POS app that works fully offline for market traders in Ibadan. 300 vendors in month one. Demo:"],
-    ["africatech", "Halima Bello", "halimabello", 19800, "text", 60, 1800, "Remote work quietly became Nigeria's biggest tech export."],
-    ["africatech", "Yemi Alade-Cole", "yemiac", 7200, "thread", 100, 2200, "How to get your first remote dev job from Lagos (what worked for me and 30 people I mentored):"],
-    ["africatech", "Musa Ibrahim", "musaibrahim", 510, "text", 24, 2600, "NEPA took light during my demo day pitch. Finished on phone torch. We got funded."],
-    ["africatech", "Akua Owusu", "akuaowusu", 13600, "image", 180, 1200, "Accra's tech scene in one map. Who did I miss?"],
-    ["africatech", "Dami Ogun", "damiogun", 1800, "text", 41, 1900, "African founders don't need more pitch competitions. We need more customers who pay on time."],
-    ["africatech", "Zara Abubakar", "zaraabubakar", 31500, "text", 3, 2400, "Every African country has a 'super app' moment coming. Most will be built on WhatsApp."],
+    ["memes", "Degen Daily", "degendaily", 31200, "image", 5, 22900, "me: i'll just put in $20 for fun\n\nalso me 3 hours later: refreshing the chart like it owes me money"],
+    ["memes", "Wale Wahala", "walewahala", 760, "text", 7, 17400, "bought a memecoin because the dog looked confident. the dog was not confident"],
+    ["memes", "Pepper Dem", "pepperdem", 4800, "video", 13, 13200, "POV: you explain to your mum that the frog picture is worth more than her car"],
+    ["memes", "Moon Boy Mike", "moonboymike", 2300, "image", 18, 11700, "portfolio at the top vs portfolio after i 'just checked one thing'"],
+    ["memes", "Halima Laughs", "halimalaughs", 530, "text", 10, 9600, "my love language is someone sending me a coin before it does 50x"],
+    ["memes", "Gbenga Gist", "gbengagist", 12900, "video", 22, 8100, "Group chat when someone posts their 'next 100x' for the 14th time this week:"],
+    ["memes", "Ape Signals", "apesignals", 89000, "image", 36, 7600, "Day 1 of telling everyone 'this time it's different'"],
+    ["memes", "Funke Fun", "funkefun", 1100, "text", 28, 5900, "me: i don't gamble\n\nalso me: 'ser what's the CA'"],
+    ["memes", "Rugged Again", "ruggedagain", 640, "image", 15, 5200, "the dev said 'LFG' and then he G'd. with the liquidity."],
+    ["memes", "Toyin Trolls", "toyintrolls", 7400, "video", 44, 4300, "When the airdrop finally lands and it's worth exactly one plate of rice:"],
+    ["memes", "Chain Clown", "chainclown", 2900, "text", 52, 3800, "crypto twitter in one sentence: 'not financial advice' followed by the most financial advice you've ever seen"],
+    ["memes", "Abeni Jokes", "abenijokes", 380, "text", 19, 3500, "told my village i work in crypto. they now ask me to fix their phones"],
+    ["memes", "Lagos Laughs", "lagoslaughs", 16300, "image", 80, 3100, "Danfo drivers when the passenger says 'I'll pay you in USDT':"],
+    ["memes", "Bags Heavy", "bagsheavy", 1450, "image", 120, 2200, "me holding my bags through the bear market like it's a family heirloom"],
+    ["memes", "Seun Silly", "seunsilly", 4100, "text", 150, 1500, "gm is just 'are you alive' for people who lost money together"],
   ];
 
   // Small seeded PRNG (mulberry32) so derived metrics are stable.
@@ -471,7 +410,7 @@ body{max-width:640px;margin:0 auto}
     const quoteRate = between(r, 0.01, 0.04);
     const bookmarkRate = between(r, 0.05, 0.25) * (isThread || format === "image" ? 1.8 : 1);
     return {
-      id: "demo-" + (i + 1),
+      id: "demo-" + handle,
       niche,
       nicheLabel: NICHES[niche],
       author: { name, handle, followers, verified: followers > 50000 },
@@ -877,7 +816,7 @@ body{max-width:640px;margin:0 auto}
     NexxtData.use("demo");
     const f = await store.get("filters", null);
     if (f) {
-      state.niche = f.niche || "all";
+      state.niche = f.niche && NexxtData.niches()[f.niche] ? f.niche : "all";
       el.time.value = f.time ?? el.time.value;
       el.format.value = f.format ?? el.format.value;
       el.likes.value = f.likes ?? el.likes.value;
